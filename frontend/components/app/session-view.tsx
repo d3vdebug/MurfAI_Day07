@@ -17,29 +17,7 @@ import { useDebugMode } from '@/hooks/useDebug';
 import { cn } from '@/lib/utils';
 import { ScrollArea } from '../livekit/scroll-area/scroll-area';
 
-const MotionBottom = motion.create('div');
-
 const IN_DEVELOPMENT = process.env.NODE_ENV !== 'production';
-const BOTTOM_VIEW_MOTION_PROPS = {
-  variants: {
-    visible: {
-      opacity: 1,
-      translateY: '0%',
-    },
-    hidden: {
-      opacity: 0,
-      translateY: '100%',
-    },
-  },
-  initial: 'hidden',
-  animate: 'visible',
-  exit: 'hidden',
-  transition: {
-    duration: 0.3,
-    delay: 0.5,
-    ease: [0.4, 0, 0.2, 1] as const,
-  },
-};
 
 interface FadeProps {
   top?: boolean;
@@ -59,6 +37,7 @@ export function Fade({ top = false, bottom = false, className }: FadeProps) {
     />
   );
 }
+
 interface SessionViewProps {
   appConfig: AppConfig;
 }
@@ -84,19 +63,60 @@ export const SessionView = ({
 
   useEffect(() => {
     const lastMessage = messages.at(-1);
-    const lastMessageIsLocal = lastMessage?.from?.isLocal === true;
-
-    if (scrollAreaRef.current && lastMessageIsLocal) {
-      // Force immediate scroll to bottom when new message is sent
-      scrollAreaRef.current.scrollTop = scrollAreaRef.current.scrollHeight;
-      
-      // Also set a timeout to ensure scroll happens after any animations
-      setTimeout(() => {
+    
+    if (scrollAreaRef.current && lastMessage) {
+      // Force immediate scroll to bottom when any new message is added
+      const scrollToBottom = () => {
         if (scrollAreaRef.current) {
+          // Get the actual scrollable container (first child of ScrollArea)
+          const scrollableContainer = scrollAreaRef.current.querySelector('div > div');
+          if (scrollableContainer) {
+            scrollableContainer.scrollTop = scrollableContainer.scrollHeight;
+          }
+          // Also scroll the main container as fallback
           scrollAreaRef.current.scrollTop = scrollAreaRef.current.scrollHeight;
         }
-      }, 50);
+      };
+      
+      // Immediate scroll
+      scrollToBottom();
+      
+      // Multiple scroll attempts at different intervals to handle various scenarios
+      setTimeout(scrollToBottom, 10);
+      setTimeout(scrollToBottom, 50);
+      setTimeout(scrollToBottom, 100);
+      setTimeout(scrollToBottom, 200);
+      setTimeout(scrollToBottom, 400);
     }
+  }, [messages]);
+
+  // Add MutationObserver to detect when new content is added to the chat
+  useEffect(() => {
+    if (!scrollAreaRef.current) return;
+
+    const scrollableContainer = scrollAreaRef.current.querySelector('div > div');
+    if (!scrollableContainer) return;
+
+    const observer = new MutationObserver((mutations) => {
+      // Check if any mutations added new nodes (new messages)
+      const hasNewNodes = mutations.some(mutation => 
+        mutation.type === 'childList' && mutation.addedNodes.length > 0
+      );
+
+      if (hasNewNodes) {
+        // Scroll to bottom when new content is added
+        scrollableContainer.scrollTop = scrollableContainer.scrollHeight;
+      }
+    });
+
+    observer.observe(scrollableContainer, {
+      childList: true,
+      subtree: true
+    });
+
+    return () => {
+      observer.disconnect();
+    };
   }, [messages]);
 
   const hasMessages = messages.length > 0;
@@ -104,58 +124,60 @@ export const SessionView = ({
   return (
     <section className="bg-background relative z-10 h-full w-full overflow-hidden" {...props}>
       {/* Connection Status */}
-      <div className="fixed top-4 right-4 z-50 flex items-center gap-2 bg-background/80 backdrop-blur-sm rounded-full px-3 py-1 border border-border/50">
+      <div className="fixed top-4 left-4 z-50 flex items-center gap-2 bg-background/80 backdrop-blur-sm rounded-full px-3 py-1 border border-border/50">
         <PulseIndicator active={hasMessages} color="success" />
         <span className="text-xs font-medium text-muted-foreground">Connected</span>
       </div>
 
-      {/* Chat Transcript */}
-      <div
-        className={cn(
-          'fixed inset-0 grid grid-cols-1 grid-rows-1',
-          !chatOpen && 'pointer-events-none'
-        )}
-      >
-        <Fade top className="absolute inset-x-4 top-0 h-40" />
-        <ScrollArea ref={scrollAreaRef} className="px-4 pt-32 pb-[150px] md:px-6 md:pb-[180px]">
-          {!hasMessages && chatOpen ? (
-            <div className="flex items-center justify-center min-h-[200px]">
-              <LoadingIndicator 
-                message="Connecting to agent..." 
-                size="sm"
-                className="text-center"
-              />
+      {/* Main Layout - Centered Chat */}
+      <div className="h-full w-full flex items-center justify-center">
+        {/* Chat Container - Centered with max width */}
+        <div className="w-full max-w-4xl mx-auto h-full relative flex flex-col">
+          {/* Chat Transcript - Fixed Height Area */}
+          <div className="flex-1 pt-20 pb-48" style={{ height: 'calc(100vh - 180px)' }}>
+            <Fade top className="absolute inset-x-4 top-16 h-40 z-10" />
+            <ScrollArea ref={scrollAreaRef} className="px-4 h-full">
+              <div className="min-h-full flex flex-col">
+                {!hasMessages ? (
+                  <div className="flex items-center justify-center min-h-[200px]">
+                    <LoadingIndicator 
+                      message="Connecting to agent..." 
+                      size="sm"
+                      className="text-center"
+                    />
+                  </div>
+                ) : (
+                  <ChatTranscript
+                    hidden={false}
+                    messages={messages}
+                    className="max-w-2xl w-full mx-auto space-y-3 transition-all duration-300 ease-out"
+                  />
+                )}
+              </div>
+            </ScrollArea>
+          </div>
+
+          {/* Tile Layout - Centered */}
+          <div className="absolute top-10 left-0 right-0 h-full pointer-events-none flex justify-center z-[60]">
+            <div className="w-full max-w-2xl">
+              <TileLayout chatOpen={true} />
             </div>
-          ) : (
-            <ChatTranscript
-              hidden={false}
-              messages={messages}
-              className={cn(
-                "mx-auto max-w-2xl space-y-3 transition-all duration-300 ease-out",
-                !chatOpen && "opacity-60 scale-[0.98]",
-                chatOpen && "opacity-100 scale-100"
-              )}
-            />
-          )}
-        </ScrollArea>
-      </div>
-
-      {/* Tile Layout */}
-      <TileLayout chatOpen={chatOpen} />
-
-      {/* Bottom */}
-      <MotionBottom
-        {...BOTTOM_VIEW_MOTION_PROPS}
-        className="fixed inset-x-3 bottom-0 z-50 md:inset-x-12"
-      >
-        {appConfig.isPreConnectBufferEnabled && (
-          <PreConnectMessage messages={messages} className="pb-4" />
-        )}
-        <div className="bg-background/95 backdrop-blur-md relative mx-auto max-w-2xl pb-3 md:pb-12 rounded-2xl border border-border/50 shadow-xl">
-          <Fade bottom className="absolute inset-x-0 top-0 h-4 -translate-y-full" />
-          <AgentControlBar controls={controls} onChatOpenChange={setChatOpen} chatOpen={chatOpen} />
+          </div>
         </div>
-      </MotionBottom>
+
+        {/* Bottom Controls - Fixed Position */}
+        <div className="fixed bottom-4 left-1/2 right-4 md:left-1/2 md:right-6 transform -translate-x-1/2 z-40 max-w-2xl w-full px-4">
+          {appConfig.isPreConnectBufferEnabled && (
+            <div className="pb-4">
+              <PreConnectMessage messages={messages} className="max-w-2xl mx-auto" />
+            </div>
+          )}
+          <div className="bg-background/95 backdrop-blur-md rounded-2xl border border-border/50 shadow-xl">
+            <Fade bottom className="absolute inset-x-0 top-0 h-4 -translate-y-full" />
+            <AgentControlBar controls={controls} onChatOpenChange={setChatOpen} chatOpen={true} />
+          </div>
+        </div>
+      </div>
     </section>
   );
 };

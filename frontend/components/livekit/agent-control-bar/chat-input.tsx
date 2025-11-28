@@ -70,7 +70,7 @@ export function ChatInput({
     >
       <form
         onSubmit={handleSubmit}
-        className="flex grow items-end gap-3 p-3 bg-card/80 backdrop-blur-sm rounded-xl border border-border/50 shadow-sm"
+        className="flex grow items-end gap-3 p-3 bg-card/80 backdrop-blur-sm rounded-xl border border-border/50 shadow-sm w-full"
       >
         <div className="flex-1 relative">
           <input

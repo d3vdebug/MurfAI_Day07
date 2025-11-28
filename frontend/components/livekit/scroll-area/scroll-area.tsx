@@ -15,7 +15,8 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
 ) {
   const scrollContentRef = useRef<HTMLDivElement>(null);
 
-  useAutoScroll(scrollContentRef.current);
+  // Disable auto-scroll to prevent conflicts with manual scrolling
+  // useAutoScroll(scrollContentRef.current);
 
   const mergedRef = useCallback(
     (node: HTMLDivElement | null) => {
@@ -34,7 +35,7 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(function S
     <div 
       ref={mergedRef} 
       className={cn(
-        'overflow-y-auto scrollbar-thin scrollbar-thumb-border scrollbar-track-transparent hover:scrollbar-thumb-border/70',
+        'overflow-y-auto scrollbar-hide',
         'scroll-smooth',
         className
       )}

@@ -1,0 +1,382 @@
+{
+  "categories": {
+    "indian_groceries": {
+      "name": "Indian Groceries & Staples",
+      "items": [
+        {
+          "id": "basmati_rice",
+          "name": "Basmati Rice",
+          "price": 746.17,
+          "unit": "5kg bag",
+          "brand": "India Gate",
+          "size": "5 kg",
+          "tags": ["rice", "grain", "staple", "indian", "cooking"],
+          "description": "Premium aged basmati rice",
+          "in_stock": true
+        },
+        {
+          "id": "toor_dal",
+          "name": "Toor Dal (Pigeon Peas)",
+          "price": 538.67,
+          "unit": "1kg",
+          "brand": "Tata Sampann",
+          "size": "1 kg",
+          "tags": ["lentils", "lentils", "protein", "vegetarian", "indian"],
+          "description": "Split pigeon peas lentils",
+          "in_stock": true
+        },
+        {
+          "id": "moong_dal",
+          "name": "Moong Dal (Split Green Gram)",
+          "price": 497.17,
+          "unit": "1kg",
+          "brand": "Tata Sampann",
+          "size": "1 kg",
+          "tags": ["lentils", "lentils", "protein", "vegetarian", "indian"],
+          "description": "Split green gram lentils",
+          "in_stock": true
+        },
+        {
+          "id": "masoor_dal",
+          "name": "Masoor Dal (Red Lentils)",
+          "price": 455,
+          "unit": "1kg",
+          "brand": "Tata Sampann",
+          "size": "1 kg",
+          "tags": ["lentils", "lentils", "protein", "vegetarian", "indian"],
+          "description": "Red split lentils",
+          "in_stock": true
+        },
+        {
+          "id": "turmeric_powder",
+          "name": "Turmeric Powder",
+          "price": 331,
+          "unit": "200g pack",
+          "brand": "Everest",
+          "size": "200 g",
+          "tags": ["spice", "masala", "turmeric", "turmeric", "healthy", "indian"],
+          "description": "Pure turmeric powder",
+          "in_stock": true
+        },
+        {
+          "id": "red_chili_powder",
+          "name": "Red Chili Powder",
+          "price": 372,
+          "unit": "200g pack",
+          "brand": "Everest",
+          "size": "200 g",
+          "tags": ["spice", "masala", "chili", "hot", "indian"],
+          "description": "Kashmiri red chili powder",
+          "in_stock": true
+        },
+        {
+          "id": "garam_masala",
+          "name": "Garam Masala",
+          "price": 497,
+          "unit": "100g pack",
+          "brand": "MDH",
+          "size": "100 g",
+          "tags": ["spice", "masala", "indian", "cooking"],
+          "description": "Authentic garam masala blend",
+          "in_stock": true
+        },
+        {
+          "id": "cumin_seeds",
+          "name": "Cumin Seeds",
+          "price": 289,
+          "unit": "100g pack",
+          "brand": "Saffola",
+          "size": "100 g",
+          "tags": ["spice", "seeds", "cumin", "cumin", "indian"],
+          "description": "Whole cumin seeds",
+          "in_stock": true
+        },
+        {
+          "id": "roti_flour",
+          "name": "Whole Wheat Flour",
+          "price": 414,
+          "unit": "5kg bag",
+          "brand": "Aashirvaad",
+          "size": "5 kg",
+          "tags": ["flour", "wheat", "roti", "bread", "indian"],
+          "description": "Fresh whole wheat flour",
+          "in_stock": true
+        },
+        {
+          "id": "ghee",
+          "name": "Pure Ghee",
+          "price": 1078,
+          "unit": "1L tin",
+          "brand": "Amul",
+          "size": "1 liter",
+          "tags": ["ghee", "cooking", "dairy", "traditional", "indian"],
+          "description": "Pure clarified butter",
+          "in_stock": true
+        },
+        {
+          "id": "onions",
+          "name": "Onions",
+          "price": 248,
+          "unit": "1kg",
+          "brand": "Farm Fresh",
+          "size": "1 kg",
+          "tags": ["vegetable", "onion", "onions", "cooking", "indian"],
+          "description": "Fresh red onions",
+          "in_stock": true
+        },
+        {
+          "id": "tomatoes",
+          "name": "Tomatoes",
+          "price": 289,
+          "unit": "1kg",
+          "brand": "Farm Fresh",
+          "size": "1 kg",
+          "tags": ["vegetable", "tomato", "cooking", "indian"],
+          "description": "Fresh ripe tomatoes",
+          "in_stock": true
+        }
+      ]
+    },
+    "snacks_fastfood": {
+      "name": "Snacks & Fast Food",
+      "items": [
+        {
+          "id": "samosa",
+          "name": "Samosa",
+          "price": 165,
+          "unit": "piece",
+          "brand": "Homemade Style",
+          "size": "1 piece",
+          "tags": ["snack", "indian", "savory", "fast-food"],
+          "description": "Crispy potato samosa",
+          "in_stock": true
+        },
+        {
+          "id": "biryani_bowl",
+          "name": "Chicken Biryani",
+          "price": 746,
+          "unit": "bowl",
+          "brand": "Biryani House",
+          "size": "500g bowl",
+          "tags": ["biryani", "rice", "chicken", "indian", "main-course"],
+          "description": "Aromatic basmati rice with spiced chicken",
+          "in_stock": true
+        },
+        {
+          "id": "dosa",
+          "name": "Masala Dosa",
+          "price": 414.17,
+          "unit": "piece",
+          "brand": "South Express",
+          "size": "1 dosa",
+          "tags": ["dosa", "southindian", "crepe", "indian"],
+          "description": "Crispy rice crepe with potato masala",
+          "in_stock": true
+        },
+        {
+          "id": "pav_bhaji",
+          "name": "Pav Bhaji",
+          "price": 580.17,
+          "unit": "plate",
+          "brand": "Mumbai Street Food",
+          "size": "1 plate",
+          "tags": ["pav", "bhaji", "mumbai", "street-food", "indian"],
+          "description": "Soft bread rolls with spicy vegetable curry",
+          "in_stock": true
+        },
+        {
+          "id": "pizza",
+          "name": "Margherita Pizza",
+          "price": 1078.17,
+          "unit": "whole pizza",
+          "brand": "Dominos Style",
+          "size": "12 inch",
+          "tags": ["pizza", "italian", "global", "fast-food"],
+          "description": "Classic margherita pizza with cheese",
+          "in_stock": true
+        },
+        {
+          "id": "burger",
+          "name": "Chicken Burger",
+          "price": 663,
+          "unit": "burger",
+          "brand": "Burger King Style",
+          "size": "1 burger",
+          "tags": ["burger", "chicken", "fast-food", "global"],
+          "description": "Crispy chicken burger with lettuce",
+          "in_stock": true
+        },
+        {
+          "id": "maggie",
+          "name": "Instant Maggie Noodles",
+          "price": 206,
+          "unit": "pack",
+          "brand": "Nestle Maggie",
+          "size": "70g pack",
+          "tags": ["noodles", "instant", "snack", "indian", "quick"],
+          "description": "Favorite instant noodles",
+          "in_stock": true
+        },
+        {
+          "id": "pakora",
+          "name": "Mixed Pakora",
+          "price": 414,
+          "unit": "plate",
+          "brand": "Homestyle",
+          "size": "8-10 pieces",
+          "tags": ["pakora", "fritter", "snack", "indian", "vegetarian"],
+          "description": "Deep fried vegetable fritters",
+          "in_stock": true
+        }
+      ]
+    },
+    "beverages_dairy": {
+      "name": "Beverages & Dairy",
+      "items": [
+        {
+          "id": "lassi",
+          "name": "Sweet Lassi",
+          "price": 331.17,
+          "unit": "glass",
+          "brand": "Amul",
+          "size": "250ml",
+          "tags": ["lassi", "dairy", "drink", "indian", "sweet"],
+          "description": "Traditional yogurt drink",
+          "in_stock": true
+        },
+        {
+          "id": "masala_chai",
+          "name": "Masala Chai",
+          "price": 248.17,
+          "unit": "cup",
+          "brand": "Chai Point",
+          "size": "250ml",
+          "tags": ["chai", "tea", "spiced", "indian", "hot"],
+          "description": "Aromatic spiced tea",
+          "in_stock": true
+        },
+        {
+          "id": "mango_lassi",
+          "name": "Mango Lassi",
+          "price": 372.67,
+          "unit": "glass",
+          "brand": "Amul",
+          "size": "250ml",
+          "tags": ["lassi", "mango", "dairy", "drink", "indian"],
+          "description": "Creamy mango yogurt drink",
+          "in_stock": true
+        },
+        {
+          "id": "milk",
+          "name": "Fresh Milk",
+          "price": 248,
+          "unit": "1L",
+          "brand": "Amul",
+          "size": "1 liter",
+          "tags": ["milk", "dairy", "beverage", "indian"],
+          "description": "Fresh whole milk",
+          "in_stock": true
+        },
+        {
+          "id": "coke",
+          "name": "Coca Cola",
+          "price": 123.67,
+          "unit": "500ml bottle",
+          "brand": "Coca Cola",
+          "size": "500ml",
+          "tags": ["soda", "soft-drink", "global", "beverage"],
+          "description": "Classic cola soft drink",
+          "in_stock": true
+        }
+      ]
+    },
+    "fresh_produce": {
+      "name": "Fresh Produce",
+      "items": [
+        {
+          "id": "ginger",
+          "name": "Fresh Ginger",
+          "price": 165,
+          "unit": "100g",
+          "brand": "Farm Fresh",
+          "size": "100g",
+          "tags": ["ginger", "ginger", "spice", "fresh", "indian", "vegetable"],
+          "description": "Fresh ginger root",
+          "in_stock": true
+        },
+        {
+          "id": "garlic",
+          "name": "Fresh Garlic",
+          "price": 123,
+          "unit": "100g",
+          "brand": "Farm Fresh",
+          "size": "100g",
+          "tags": ["garlic", "spice", "fresh", "indian", "vegetable"],
+          "description": "Fresh garlic bulbs",
+          "in_stock": true
+        },
+        {
+          "id": "green_chili",
+          "name": "Green Chilies",
+          "price": 165,
+          "unit": "100g",
+          "brand": "Farm Fresh",
+          "size": "100g",
+          "tags": ["chili", "green", "spice", "indian", "hot"],
+          "description": "Fresh green chilies",
+          "in_stock": true
+        },
+        {
+          "id": "coriander",
+          "name": "Fresh Coriander",
+          "price": 123,
+          "unit": "bunch",
+          "brand": "Farm Fresh",
+          "size": "1 bunch",
+          "tags": ["coriander", "herb", "fresh", "indian", "garnish"],
+          "description": "Fresh coriander leaves",
+          "in_stock": true
+        },
+        {
+          "id": "potatoes",
+          "name": "Potatoes",
+          "price": 206,
+          "unit": "1kg",
+          "brand": "Farm Fresh",
+          "size": "1 kg",
+          "tags": ["potato", "vegetable", "staple", "indian"],
+          "description": "Fresh potatoes",
+          "in_stock": true
+        },
+        {
+          "id": "banana",
+          "name": "Bananas",
+          "price": 248,
+          "unit": "dozen",
+          "brand": "Organic",
+          "size": "12 pieces",
+          "tags": ["banana", "fruit", "healthy", "indian"],
+          "description": "Fresh bananas",
+          "in_stock": true
+        }
+      ]
+    }
+  },
+  "recipes": {
+    "lentils tadka": ["toor_dal", "turmeric_powder", "cumin_seeds", "red_chili_powder", "garlic", "ghee"],
+    "rajma": ["masoor_dal", "red_chili_powder", "garam_masala", "onions", "tomatoes"],
+    "chicken curry": ["biryani_bowl", "garam_masala", "turmeric_powder", "red_chili_powder", "onions", "tomatoes"],
+    "roti": ["roti_flour", "ghee"],
+    "biryani": ["basmati_rice", "biryani_bowl", "garam_masala", "turmeric_powder", "onions"],
+    "masala chai": ["masala_chai", "milk", "sugar"],
+    "samosa snack": ["samosa", "coriander", "green_chili"],
+    "breakfast": ["roti_flour", "milk", "banana", "turmeric_powder"],
+    "quick noodles": ["maggie", "onions", "green_chili"],
+    "street food": ["pav_bhaji", "samosa", "lassi"],
+    "south indian": ["dosa", "masala_chai", "coconut_chutney"],
+    "north indian": ["roti_flour", "lentils", "ghee", "onions"],
+    "healthy meal": ["toor_dal", "rice", "coriander", "ginger"],
+    "spicy snacks": ["pakora", "green_chili", "garam_masala"],
+    "traditional cooking": ["turmeric_powder", "cumin_seeds", "garam_masala", "ghee"]
+  }
+}

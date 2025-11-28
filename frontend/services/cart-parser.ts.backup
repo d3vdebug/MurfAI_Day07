@@ -1,0 +1,128 @@
+// Chat message parser service to extract cart operations from agent messages
+
+import { CartItem } from '@/types/cart';
+
+export interface ParsedCartMessage {
+  action: 'add' | 'remove' | 'show' | 'clear' | 'none';
+  item?: {
+    name?: string;
+    id?: string;
+    quantity?: number;
+    price?: number;
+    category?: string;
+  };
+  items?: Array<{
+    name?: string;
+    id?: string;
+    quantity?: number;
+    price?: number;
+    category?: string;
+    tags?: string[];
+  }>;
+  total?: number;
+  message?: string;
+}
+
+// Main parsing function - JSON payload takes priority
+export function parseCartMessage(message: string): ParsedCartMessage {
+  try {
+    // Check for Structured JSON Payload (Highest Priority)
+    const jsonMatch = message.match(/<CART_ACTION>(.*?)<\/CART_ACTION>/s);
+    if (jsonMatch && jsonMatch[1]) {
+      try {
+        const payload = JSON.parse(jsonMatch[1]);
+        console.log('[CART-PARSER] Found structured payload:', payload);
+
+        if (payload.action === 'add' || payload.action === 'remove') {
+          return {
+            action: payload.action,
+            items: payload.items,
+            message: message.replace(/<CART_ACTION>.*?<\/CART_ACTION>/s, '').trim()
+          };
+        }
+
+        if (payload.action === 'clear') {
+          return {
+            action: 'clear',
+            message: message.replace(/<CART_ACTION>.*?<\/CART_ACTION>/s, '').trim()
+          };
+        }
+
+        if (payload.action === 'show') {
+          return {
+            action: 'show',
+            total: payload.total,
+            message: message.replace(/<CART_ACTION>.*?<\/CART_ACTION>/s, '').trim()
+          };
+        }
+      } catch (e) {
+        console.error('[CART-PARSER] Error parsing JSON payload:', e);
+        // Fall through to legacy parsing
+      }
+    }
+
+    // If no JSON payload, return 'none' - we rely on JSON payloads now
+    console.log('[CART-PARSER] No JSON payload found, returning none');
+    return {
+      action: 'none',
+      message,
+    };
+
+  } catch (error) {
+    console.error('[CART-PARSER] Error parsing message:', error);
+    return {
+      action: 'none',
+      message,
+    };
+  }
+}
+
+// Convert parsed message to CartItem
+export function createCartItem(parsedMessage: ParsedCartMessage): CartItem | null {
+  if (!parsedMessage.item || !parsedMessage.item.id || !parsedMessage.item.name) {
+    return null;
+  }
+
+  // Default prices for known items (in a real app, this would come from the backend)
+  const defaultPrices: Record<string, number> = {
+    'basmati_rice': 8.99,
+    'turmeric_powder': 3.99,
+    'onions': 2.99,
+    'milk': 2.99,
+    'toor_dal': 6.49,
+    'moong_dal': 5.99,
+    'masoor_dal': 5.49,
+    'ghee': 12.99,
+    'cumin_seeds': 3.49,
+    'garam_masala': 5.99,
+    'tomatoes': 3.49,
+    'garlic': 1.49,
+    'ginger': 1.99,
+    'biryani_bowl': 8.99,
+    'samosa': 1.99,
+    'dosa': 4.99,
+    'lassi': 3.99,
+    'mango_lassi': 4.49,
+    'masala_chai': 2.99,
+    'coke': 1.49,
+    'paneer': 5.99,
+    'chicken': 9.99,
+    'potatoes': 1.99,
+    'spinach': 1.49,
+    'yogurt': 2.49,
+    'bread': 2.99,
+    'butter': 4.99,
+    'eggs': 3.99,
+  };
+
+  return {
+    id: parsedMessage.item.id,
+    name: parsedMessage.item.name,
+    price: parsedMessage.item.price || defaultPrices[parsedMessage.item.id] || 0,
+    quantity: parsedMessage.item.quantity || 1,
+    unit: 'piece', // Default unit
+    category: parsedMessage.item.category || 'uncategorized',
+    tags: [],
+    description: `${parsedMessage.item.name} added to cart`,
+  };
+}

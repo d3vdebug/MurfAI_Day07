@@ -1,0 +1,327 @@
+{
+  "orders": [
+    {
+      "order_id": "ORD0001",
+      "items": [
+        {
+          "item_id": "bread_white",
+          "name": "White Bread",
+          "price": 331.17,
+          "quantity": 1,
+          "category": "groceries"
+        },
+        {
+          "item_id": "milk_whole",
+          "name": "Whole Milk",
+          "price": 356.07,
+          "quantity": 1,
+          "category": "groceries"
+        }
+      ],
+      "total_amount": 687.24,
+      "status": "confirmed",
+      "order_type": "grocery",
+      "created_at": "2025-11-27T14:34:12.994920",
+      "updated_at": "2025-11-27T14:34:12.995957",
+      "customer_info": null,
+      "notes": null
+    },
+    {
+      "order_id": "ORD0002",
+      "items": [
+        {
+          "item_id": "bread_white",
+          "name": "White Bread",
+          "price": 331.17,
+          "quantity": 1,
+          "category": "groceries"
+        },
+        {
+          "item_id": "milk_whole",
+          "name": "Whole Milk",
+          "price": 356.07,
+          "quantity": 1,
+          "category": "groceries"
+        }
+      ],
+      "total_amount": 687.24,
+      "status": "received",
+      "order_type": "grocery",
+      "created_at": "2025-11-27T14:46:46.356146",
+      "updated_at": "2025-11-27T14:46:46.356150",
+      "customer_info": null,
+      "notes": null
+    },
+    {
+      "order_id": "ORD0003",
+      "items": [
+        {
+          "item_id": "bread_white",
+          "name": "White Bread",
+          "price": 331.17,
+          "quantity": 1,
+          "category": "groceries"
+        },
+        {
+          "item_id": "peanut_butter",
+          "name": "Peanut Butter",
+          "price": 580.17,
+          "quantity": 1,
+          "category": "groceries"
+        }
+      ],
+      "total_amount": 911.34,
+      "status": "received",
+      "order_type": "grocery",
+      "created_at": "2025-11-27T15:09:31.674243",
+      "updated_at": "2025-11-27T15:09:31.674247",
+      "customer_info": {
+        "info": "Name: Dev, Address: x y z Road"
+      },
+      "notes": null
+    },
+    {
+      "order_id": "ORD0004",
+      "items": [
+        {
+          "item_id": "basmati_rice",
+          "name": "Basmati Rice",
+          "price": 746.17,
+          "quantity": 1,
+          "category": "indian_groceries"
+        },
+        {
+          "item_id": "milk",
+          "name": "Fresh Milk",
+          "price": 248.17,
+          "quantity": 1,
+          "category": "beverages_dairy"
+        }
+      ],
+      "total_amount": 994.34,
+      "status": "confirmed",
+      "order_type": "grocery",
+      "created_at": "2025-11-27T15:40:15.194077",
+      "updated_at": "2025-11-27T15:40:15.196331",
+      "customer_info": null,
+      "notes": null
+    },
+    {
+      "order_id": "ORD0005",
+      "items": [
+        {
+          "item_id": "toor_dal",
+          "name": "Toor Dal (Pigeon Peas)",
+          "price": 538.67,
+          "quantity": 1,
+          "category": "indian_groceries"
+        },
+        {
+          "item_id": "turmeric_powder",
+          "name": "Turmeric Powder (Haldi)",
+          "price": 331.17,
+          "quantity": 2,
+          "category": "indian_groceries"
+        },
+        {
+          "item_id": "cumin_seeds",
+          "name": "Cumin Seeds (Jeera)",
+          "price": 289.67,
+          "quantity": 1,
+          "category": "indian_groceries"
+        },
+        {
+          "item_id": "red_chili_powder",
+          "name": "Red Chili Powder (Lal Mirch)",
+          "price": 372.67,
+          "quantity": 1,
+          "category": "indian_groceries"
+        },
+        {
+          "item_id": "garlic",
+          "name": "Fresh Garlic",
+          "price": 123.67,
+          "quantity": 1,
+          "category": "fresh_produce"
+        },
+        {
+          "item_id": "ghee",
+          "name": "Pure Ghee",
+          "price": 1078.17,
+          "quantity": 1,
+          "category": "indian_groceries"
+        },
+        {
+          "item_id": "basmati_rice",
+          "name": "Basmati Rice",
+          "price": 746.17,
+          "quantity": 1,
+          "category": "indian_groceries"
+        },
+        {
+          "item_id": "biryani_bowl",
+          "name": "Chicken Biryani",
+          "price": 746.17,
+          "quantity": 1,
+          "category": "snacks_fastfood"
+        },
+        {
+          "item_id": "garam_masala",
+          "name": "Garam Masala",
+          "price": 497.17,
+          "quantity": 1,
+          "category": "indian_groceries"
+        },
+        {
+          "item_id": "onions",
+          "name": "Onions",
+          "price": 248.17,
+          "quantity": 1,
+          "category": "indian_groceries"
+        }
+      ],
+      "total_amount": 5302.04,
+      "status": "received",
+      "order_type": "grocery",
+      "created_at": "2025-11-27T15:53:50.242609",
+      "updated_at": "2025-11-27T15:53:50.242614",
+      "customer_info": null,
+      "notes": null
+    },
+    {
+      "order_id": "ORD0006",
+      "items": [
+        {
+          "item_id": "basmati_rice",
+          "name": "Basmati Rice",
+          "price": 746.17,
+          "quantity": 1,
+          "category": "indian_groceries"
+        },
+        {
+          "item_id": "milk",
+          "name": "Fresh Milk",
+          "price": 248.17,
+          "quantity": 1,
+          "category": "beverages_dairy"
+        }
+      ],
+      "total_amount": 994.34,
+      "status": "confirmed",
+      "order_type": "grocery",
+      "created_at": "2025-11-27T16:13:15.657720",
+      "updated_at": "2025-11-27T16:13:15.660604",
+      "customer_info": null,
+      "notes": null
+    },
+    {
+      "order_id": "ORD0007",
+      "items": [
+        {
+          "item_id": "banana",
+          "name": "Bananas",
+          "price": 248.17,
+          "quantity": 12,
+          "category": "fresh_produce"
+        },
+        {
+          "item_id": "potatoes",
+          "name": "Potatoes",
+          "price": 206,
+          "quantity": 5,
+          "category": "fresh_produce"
+        },
+        {
+          "item_id": "garlic",
+          "name": "Fresh Garlic",
+          "price": 123,
+          "quantity": 1,
+          "category": "fresh_produce"
+        }
+      ],
+      "total_amount": 4133.64,
+      "status": "received",
+      "order_type": "grocery",
+      "created_at": "2025-11-27T18:01:33.868605",
+      "updated_at": "2025-11-27T18:01:33.868609",
+      "customer_info": null,
+      "notes": null
+    },
+    {
+      "order_id": "ORD0008",
+      "items": [
+        {
+          "item_id": "onions",
+          "name": "Onions",
+          "price": 248.17,
+          "quantity": 1,
+          "category": "indian_groceries"
+        },
+        {
+          "item_id": "milk",
+          "name": "Fresh Milk",
+          "price": 248.17,
+          "quantity": 1,
+          "category": "beverages_dairy"
+        }
+      ],
+      "total_amount": 496.34,
+      "status": "received",
+      "order_type": "grocery",
+      "created_at": "2025-11-27T21:59:51.376773",
+      "updated_at": "2025-11-27T21:59:51.376777",
+      "customer_info": {
+        "info": "anonymous"
+      },
+      "notes": null
+    },
+    {
+      "order_id": "ORD0009",
+      "items": [
+        {
+          "item_id": "tomatoes",
+          "name": "Tomatoes",
+          "price": 289,
+          "quantity": 1,
+          "category": "indian_groceries"
+        },
+        {
+          "item_id": "onions",
+          "name": "Onions",
+          "price": 248,
+          "quantity": 2,
+          "category": "indian_groceries"
+        },
+        {
+          "item_id": "ginger",
+          "name": "Fresh Ginger",
+          "price": 165,
+          "quantity": 1,
+          "category": "fresh_produce"
+        },
+        {
+          "item_id": "garlic",
+          "name": "Fresh Garlic",
+          "price": 123,
+          "quantity": 1,
+          "category": "fresh_produce"
+        },
+        {
+          "item_id": "milk",
+          "name": "Fresh Milk",
+          "price": 248.17,
+          "quantity": 1,
+          "category": "beverages_dairy"
+        }
+      ],
+      "total_amount": 1321.17,
+      "status": "received",
+      "order_type": "grocery",
+      "created_at": "2025-11-28T14:40:05.173587",
+      "updated_at": "2025-11-28T14:40:05.173590",
+      "customer_info": null,
+      "notes": null
+    }
+  ],
+  "last_order_id": 9
+}

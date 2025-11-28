@@ -13,6 +13,7 @@ function transcriptionToChatMessage(textStream: TextStreamData, room: Room): Rec
     id: textStream.streamInfo.id,
     timestamp: textStream.streamInfo.timestamp,
     message: textStream.text,
+    type: 'chatMessage' as const,
     from:
       textStream.participantInfo.identity === room.localParticipant.identity
         ? room.localParticipant
@@ -28,11 +29,28 @@ export function useChatMessages() {
   const transcriptions: TextStreamData[] = useTranscriptions();
 
   const mergedTranscriptions = useMemo(() => {
+    const transcriptionsAsMessages = transcriptions.map((transcription) => transcriptionToChatMessage(transcription, room));
+    
+    console.log('[CHAT-MESSAGES] Transcriptions:', transcriptionsAsMessages.length);
+    console.log('[CHAT-MESSAGES] Chat messages:', chat.chatMessages.length);
+    
     const merged: Array<ReceivedChatMessage> = [
-      ...transcriptions.map((transcription) => transcriptionToChatMessage(transcription, room)),
+      ...transcriptionsAsMessages,
       ...chat.chatMessages,
     ];
-    return merged.sort((a, b) => a.timestamp - b.timestamp);
+    
+    console.log('[CHAT-MESSAGES] Total merged messages:', merged.length);
+    if (merged.length > 0) {
+      console.log('[CHAT-MESSAGES] Latest message:', {
+        id: merged[merged.length - 1].id,
+        message: merged[merged.length - 1].message,
+        from: merged[merged.length - 1].from?.identity,
+        isLocal: merged[merged.length - 1].from?.isLocal
+      });
+    }
+    
+    const sorted = merged.sort((a, b) => a.timestamp - b.timestamp);
+    return sorted;
   }, [transcriptions, chat.chatMessages, room]);
 
   return mergedTranscriptions;

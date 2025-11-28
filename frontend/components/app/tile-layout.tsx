@@ -86,22 +86,22 @@ export function TileLayout({ chatOpen }: TileLayoutProps) {
   const isScreenShareEnabled = screenShareTrack && !screenShareTrack.publication.isMuted;
   const hasSecondTile = isCameraEnabled || isScreenShareEnabled;
 
-  const animationDelay = chatOpen ? 0 : 0.15;
+  // Always use chat open layout since we're showing both chat and cart
+  const animationDelay = 0;
   const isAvatar = agentVideoTrack !== undefined;
   const videoWidth = agentVideoTrack?.publication.dimensions?.width ?? 0;
   const videoHeight = agentVideoTrack?.publication.dimensions?.height ?? 0;
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-8 bottom-32 z-50 md:top-12 md:bottom-40">
-      <div className="relative mx-auto h-full max-w-2xl px-4 md:px-0">
+    <div className="pointer-events-none h-full w-full flex items-center justify-center">
+      <div className="relative h-full w-full max-w-md">
         <div className={cn(classNames.grid)}>
           {/* Agent */}
           <div
             className={cn([
               'grid',
-              !chatOpen && classNames.agentChatClosed,
-              chatOpen && hasSecondTile && classNames.agentChatOpenWithSecondTile,
-              chatOpen && !hasSecondTile && classNames.agentChatOpenWithoutSecondTile,
+              hasSecondTile && classNames.agentChatOpenWithSecondTile,
+              !hasSecondTile && classNames.agentChatOpenWithoutSecondTile,
             ])}
           >
             <AnimatePresence mode="popLayout">
@@ -116,16 +116,15 @@ export function TileLayout({ chatOpen }: TileLayoutProps) {
                   }}
                   animate={{
                     opacity: 1,
-                    scale: chatOpen ? 1 : 5,
+                    scale: 1,
                   }}
                   transition={{
                     ...ANIMATION_TRANSITION,
                     delay: animationDelay,
                   }}
                   className={cn(
-                    'bg-background/95 backdrop-blur-sm aspect-square h-[90px] rounded-xl border border-transparent transition-all duration-300',
-                    'hover:border-primary/20 hover:shadow-lg hover:shadow-primary/10',
-                    chatOpen && 'border-primary/30 shadow-lg shadow-primary/20 delay-200'
+                    'bg-background/95 backdrop-blur-sm aspect-square h-[90px] rounded-xl border border-primary/30 shadow-lg shadow-primary/20 transition-all duration-300',
+                    'hover:border-primary/50 hover:shadow-xl hover:shadow-primary/30'
                   )}
                 >
                   <BarVisualizer
@@ -133,11 +132,11 @@ export function TileLayout({ chatOpen }: TileLayoutProps) {
                     state={agentState}
                     options={{ minHeight: 5 }}
                     trackRef={agentAudioTrack}
-                    className={cn('flex h-full items-center justify-center gap-1')}
+                    className={cn('-mx-45 flex h-full items-center justify-center gap-1')}
                   >
                     <span
                       className={cn([
-                        'min-h-2.5 w-2.5 rounded-full',
+                        'min-h-4 w-1.5 rounded-sm',
                         'bg-[var(--barvisualizer-inactive)]',
                         'origin-center transition-colors duration-250 ease-linear',
                         'data-[lk-highlighted=true]:bg-[var(--barvisualizer-active)] data-[lk-muted=true]:bg-[var(--barvisualizer-muted)]',
@@ -163,7 +162,7 @@ export function TileLayout({ chatOpen }: TileLayoutProps) {
                     maskImage:
                       'radial-gradient(circle, rgba(0, 0, 0, 1) 0, rgba(0, 0, 0, 1) 500px, transparent 500px)',
                     filter: 'blur(0px)',
-                    borderRadius: chatOpen ? 6 : 12,
+                    borderRadius: 6,
                   }}
                   transition={{
                     ...ANIMATION_TRANSITION,
@@ -176,15 +175,15 @@ export function TileLayout({ chatOpen }: TileLayoutProps) {
                     },
                   }}
                   className={cn(
-                    'overflow-hidden bg-black drop-shadow-xl/80',
-                    chatOpen ? 'h-[90px]' : 'h-auto w-full'
+                    '-ml-50 overflow-hidden bg-black drop-shadow-xl/80',
+                    'h-[90px]'
                   )}
                 >
                   <VideoTrack
                     width={videoWidth}
                     height={videoHeight}
                     trackRef={agentVideoTrack}
-                    className={cn(chatOpen && 'size-[90px] object-cover')}
+                    className={cn('size-[90px] object-cover')}
                   />
                 </MotionContainer>
               )}
@@ -194,8 +193,7 @@ export function TileLayout({ chatOpen }: TileLayoutProps) {
           <div
             className={cn([
               'grid',
-              chatOpen && classNames.secondTileChatOpen,
-              !chatOpen && classNames.secondTileChatClosed,
+              classNames.secondTileChatOpen,
             ])}
           >
             {/* Camera & Screen Share */}

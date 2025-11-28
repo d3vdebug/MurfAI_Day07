@@ -326,4 +326,14 @@
   .dark .hover-lift:hover {
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
   }
+
+  /* Hide scrollbars */
+  .scrollbar-hide {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* Internet Explorer 10+ */
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none; /* WebKit */
+  }
 }
